@@ -1,0 +1,83 @@
+USER INPUT IN C
+
+The code below shows how to create a C program that receives user input and displays information in the terminal.
+
+⚠️ For educational purposes only • Developed by M!ss s3c
+
+📝 Step-by-step guide: Creating and running your program
+
+1. Create the program file
+
+In the terminal, type:
+
+nano program.c
+
+
+Add the following code:
+
+// My First C Program with User Input
+#include <stdio.h>
+
+int main(void) {
+
+    int porta;
+    char ip[16];
+
+    printf("M!ss s3c\n");
+
+    printf("Enter IP: \n");
+    scanf("%15s", ip);  // reads up to 15 characters
+
+    printf("Enter Port: \n");
+    scanf("%i", &porta);
+
+    printf("Scanning Host: %s on port %i \n", ip, porta);
+
+    return 0;
+}
+
+2. Compile the program
+
+In the terminal, type:
+
+gcc program.c -o program
+
+
+gcc → C compiler.
+
+-o program → name of the generated executable file.
+
+3. Run the program
+./program
+
+4. Example output
+M!ss s3c
+Enter IP:
+192.168.0.1
+Enter Port:
+8080
+Scanning Host: 192.168.0.1 on port 8080
+
+Important notes
+
+scanf("%15s", ip) → limits input to 15 bytes, preventing buffer overflow.
+
+Using scanf("%s", ip) without limit allows the user to type more characters than allowed, creating a security vulnerability.
+
+For greater safety, you can use fgets(ip, sizeof(ip), stdin).
+
+Compiling C programs is mandatory before execution.
+
+👉 What you learned here
+
+scanf() → captures user input during program execution.
+
+Limiting input bytes → using %15s or fgets() prevents users from entering more characters than the variable can store, avoiding buffer overflow.
+
+Variable types → int for integers and char[] for text.
+
+printf() → prints messages and variables to the screen.
+
+Compiling C programs → mandatory before running.
+
+Security best practice → always validate and limit user input to prevent vulnerabilities.
